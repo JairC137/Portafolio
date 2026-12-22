@@ -5,40 +5,38 @@ import { usePathname } from "next/navigation";
 
 export default function SimpleNavbar() {
   const pathname = usePathname();
+  const displayPath = pathname === "/" ? "~" : `~${pathname}`;
 
-  /* Utilidad para enlaces */
   const linkClasses = (href: string) =>
-    `text-[#0f172a]
-     drop-shadow-[0_0_4px_rgba(255,255,255,0.9)]
-     hover:text-blue-500 transition-colors
-     ${pathname === href ? "font-semibold text-blue-600" : ""}`;
+    `rounded-md px-3 py-1.5 text-xs sm:text-sm font-mono transition-colors ${
+      pathname === href
+        ? "border border-[#323c47] bg-[#161b22] text-emerald-400"
+        : "text-[#9aa7b8] hover:bg-[#161b22] hover:text-[#e6edf3]"
+    }`;
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#232a32] bg-[#0a0c0e]/90 backdrop-blur-md animate-fade-in-down">
       <nav
-        className="w-[70%] max-w-5xl px-8 py-3 rounded-full flex items-center justify-between
-                   bg-white/15 dark:bg-[#ffffff14]
-                   backdrop-blur-xl backdrop-saturate-150
-                   ring-1 ring-white/30 dark:ring-white/20
-                   shadow-[0_2px_6px_rgba(0,0,0,0.25)]
-                   transition-shadow duration-300
-                   hover:shadow-[0_0_40px_rgba(255,255,255,0.25)]
-                   animate-fade-in-down"
+        aria-label="Navegación secundaria"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 font-mono"
       >
-        {/* Logo / nombre */}
         <Link
           href="/"
-          className="text-xl font-semibold text-[#0f172a]
-                     drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]
-                     hover:text-blue-500 transition-colors"
+          className="flex items-center gap-1 text-sm sm:text-base font-semibold tracking-tight text-[#e6edf3] hover:text-emerald-300 transition-colors"
         >
-          Jair Olmos
+          <span className="text-emerald-400">jair@olmos</span>
+          <span className="text-[#647282]">:</span>
+          <span className="text-sky-400">{displayPath}</span>
+          <span className="text-[#647282]">$</span>
         </Link>
 
-        {/* Enlaces desktop */}
-        <div className="hidden md:flex gap-6 text-sm font-medium">
-          <Link href="/"        className={linkClasses("/")}>Inicio</Link>
-          <Link href="/about"   className={linkClasses("/about")}>Sobre mí</Link>
+        <div className="flex items-center gap-2">
+          <Link href="/" className={linkClasses("/")}>
+            cd ~
+          </Link>
+          <Link href="/about" className={linkClasses("/about")}>
+            ./about
+          </Link>
         </div>
       </nav>
     </header>

@@ -1,51 +1,116 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #0a0c0e;
+  --bg-surface: #101317;
+  --bg-elevated: #161b22;
+  --border-subtle: #232a32;
+  --border-strong: #323c47;
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa7b8;
+  --text-muted: #647282;
+  --accent-emerald: #34d399;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #38bdf8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #f9fafb;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
-/* ------------------ aqui empiezan mi css personalizados---------------------------*/
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer utilities {
-  .mask-brush {
-    mask-image: url('/images/mask-brush.webp');
-    -webkit-mask-image: url('/images/mask-brush.webp');
-    mask-repeat: no-repeat;
-    -webkit-mask-repeat: no-repeat;
-    mask-size: cover;
-    -webkit-mask-size: cover;
-    mask-position: center;
-    -webkit-mask-position: center;
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0c0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232a32;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #323c47;
+}
+
+/* Terminal window surfaces */
+.term-window {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.term-bar {
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.term-subtle-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.mask-brush {
+  mask-image: url('/images/mask-brush.webp');
+  -webkit-mask-image: url('/images/mask-brush.webp');
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: cover;
+  -webkit-mask-size: cover;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
   }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background-color: var(--accent-emerald);
+  animation: cursor-blink 1.05s steps(1, end) infinite;
 }
 
 @keyframes fade-in-down {
   0% {
     opacity: 0;
-    transform: translateY(-1rem);
+    transform: translateY(-0.75rem);
   }
   100% {
     opacity: 1;
@@ -54,5 +119,5 @@ body {
 }
 
 .animate-fade-in-down {
-  animation: fade-in-down 0.5s ease-out;
+  animation: fade-in-down 0.45s ease-out;
 }
